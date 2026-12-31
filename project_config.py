@@ -21,3 +21,10 @@ PROJECTS = {
                 [field("scenario", "Disruption scenario"), field("target", "Recovery target (hours)", "number", default=8),
                  field("actual", "Exercise recovery time (hours)", "number", default=6), DATE, STATUS], "continuity"),
 }
+
+# Additional workflow fields
+PROJECTS[56]["fields"].extend([
+    field('exercise_date', 'Exercise date', 'date', (), ''),
+    field('outcome', 'Exercise outcome', 'select', ('Planned', 'Passed', 'Needs improvement'), 'Planned'),
+    field('actions', 'Follow-up actions', 'long', (), ''),
+])
